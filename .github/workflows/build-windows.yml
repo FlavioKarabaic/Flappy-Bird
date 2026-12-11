@@ -1,0 +1,34 @@
+name: Build Windows executable
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install MinGW-w64
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-x86-64
+
+      - name: Build executable
+        run: x86_64-w64-mingw32-g++ -std=c++17 -O2 -Wall -Wextra flappy_bird.cpp -o Flappy-Bird.exe
+
+      - name: Commit executable
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Flappy-Bird.exe
+          if ! git diff --cached --quiet; then
+            git commit -m "Build Windows executable"
+            git push origin HEAD:main
+          fi
