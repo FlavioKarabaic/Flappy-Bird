@@ -1,21 +1,21 @@
 # Flappy Bird
 
-A small console version of Flappy Bird written in C++ for Windows.
+Mala konzolna inačica igre Flappy Bird napisana u jeziku C++ za Windows.
 
-## How to play
+## Kako igrati
 
-1. Download `Flappy-Bird.exe` from this repository and open it in a Windows Command Prompt or PowerShell window.
-2. Press **Space** to flap upward. Each key press is registered once; release and press again to flap again.
-3. Stay between the pipes and avoid hitting them or the top and bottom edges of the screen.
-4. Each pipe you pass adds one point. The game ends when the bird hits an obstacle or leaves the screen.
+1. Preuzmi `Flappy-Bird.exe` iz ovog repozitorija i pokreni ga u prozoru naredbenog retka (Command Prompt) ili PowerShella u sustavu Windows.
+2. Pritisni **razmaknicu** za podizanje ptice. Svaki pritisak tipke registrira se jednom; otpusti pa ponovno pritisni tipku za novi zamah.
+3. Ostani između cijevi i izbjegavaj udarce u njih te u gornji i donji rub zaslona.
+4. Za svaku cijev koju prođeš dobivaš jedan bod. Igra završava kada ptica udari u prepreku ili izleti izvan zaslona.
 
-The game uses a 50-column by 20-row console display. If the drawing does not fit, maximize the terminal or make its window larger.
+Igra prikazuje sadržaj u konzoli širine 50 stupaca i visine 20 redaka. Ako se prikaz ne uklapa, maksimiziraj prozor terminala ili ga povećaj.
 
-## Build
+## Izgradnja
 
-The included GitHub Actions workflow builds `Flappy-Bird.exe` for 64-bit Windows from `flappy_bird.cpp` and commits the executable to the repository. To rebuild it, open **Actions**, select **Build Windows executable**, and choose **Run workflow**.
+Priloženi tijek rada GitHub Actionsa izgrađuje `Flappy-Bird.exe` za 64-bitni Windows iz datoteke `flappy_bird.cpp` i sprema izvršnu datoteku u repozitorij. Za ponovnu izgradnju otvori **Actions**, odaberi **Build Windows executable** i klikni **Run workflow**.
 
-You can also build locally on Windows with MinGW-w64:
+Datoteku možeš izgraditi i lokalno u sustavu Windows koristeći MinGW-w64:
 
 ```sh
 g++ -std=c++17 -O2 flappy_bird.cpp -o Flappy-Bird.exe
